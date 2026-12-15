@@ -347,3 +347,28 @@ class VettryxHubIntegrationTests(TestCase):
         refreshed = get_license_state(force_sync=False)
         self.assertEqual(refreshed.client_name, "Atualizado")
         self.assertEqual(mock_request.call_count, EXPECTED_SYNC_AND_HEARTBEAT_CALLS)
+
+    @patch("requests.Session.request")
+    def test_sync_license_normalizes_valid_status_to_active(self, mock_request) -> None:
+        for hub_status in ("valid", "VALID", "Active"):
+            with self.subTest(hub_status=hub_status):
+                mock_request.reset_mock()
+                mock_request.side_effect = [
+                    _make_mock_response(
+                        HTTPStatus.OK,
+                        {
+                            "status": hub_status,
+                            "client_uid": "CLI-VALID",
+                            "client_name": "RN Pinturas",
+                            "expiration_date": (date.today() + timedelta(days=30)).isoformat(),
+                            "modules_enabled": ["clients", "orders"],
+                        },
+                    ),
+                    _make_mock_response(HTTPStatus.OK, {"ok": True}),
+                ]
+
+                state = get_license_state(force_sync=True)
+
+                self.assertEqual(state.status, LicenseState.Status.ACTIVE)
+                self.assertTrue(is_license_valid(state))
+                self.assertTrue(is_module_enabled("clients", state=state))

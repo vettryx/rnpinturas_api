@@ -54,6 +54,8 @@ def _parse_expiration_date(raw_value: Any) -> date | None:
 
 def _normalize_status(payload: dict[str, Any]) -> str:
     raw_status = str(payload.get("status", "")).strip().lower()
+    if raw_status in {"valid", LicenseState.Status.ACTIVE}:
+        return LicenseState.Status.ACTIVE
     valid_statuses = set(LicenseState.Status.values)
     if raw_status in valid_statuses:
         return raw_status
