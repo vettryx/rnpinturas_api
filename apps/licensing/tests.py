@@ -372,3 +372,48 @@ class VettryxHubIntegrationTests(TestCase):
                 self.assertEqual(state.status, LicenseState.Status.ACTIVE)
                 self.assertTrue(is_license_valid(state))
                 self.assertTrue(is_module_enabled("clients", state=state))
+
+    @patch("requests.Session.request")
+    def test_sync_license_reads_nested_license_object_from_real_hub_payload(
+        self,
+        mock_request,
+    ) -> None:
+        future_date = date.today() + timedelta(days=45)
+        nested_payload_with_date = {
+            "client": {"uid": "CLI-HUB-01", "name": "RN Pinturas Oficial"},
+            "license": {
+                "status": "active",
+                "site_url": "https://rnpinturas.com.br",
+                "expiration_date": future_date.isoformat(),
+            },
+            "modules_enabled": ["clients", "orders", "services"],
+            "modules_available": ["clients", "orders", "services", "materials", "rooms"],
+        }
+        nested_payload_no_expiration = {
+            "client": {"uid": "CLI-HUB-01", "name": "RN Pinturas Oficial"},
+            "license": {
+                "status": "active",
+                "site_url": "https://rnpinturas.com.br",
+                "expiration_date": None,
+            },
+            "modules_enabled": ["clients"],
+            "modules_available": ["clients", "orders"],
+        }
+        mock_request.side_effect = [
+            _make_mock_response(HTTPStatus.OK, nested_payload_with_date),
+            _make_mock_response(HTTPStatus.OK, {"ok": True}),
+            _make_mock_response(HTTPStatus.OK, nested_payload_no_expiration),
+            _make_mock_response(HTTPStatus.OK, {"ok": True}),
+        ]
+
+        state = get_license_state(force_sync=True)
+        self.assertEqual(state.status, LicenseState.Status.ACTIVE)
+        self.assertEqual(state.client_uid, "CLI-HUB-01")
+        self.assertEqual(state.client_name, "RN Pinturas Oficial")
+        self.assertEqual(state.expiration_date, future_date)
+        self.assertTrue(is_license_valid(state))
+
+        state_perpetual = get_license_state(force_sync=True)
+        self.assertEqual(state_perpetual.status, LicenseState.Status.ACTIVE)
+        self.assertIsNone(state_perpetual.expiration_date)
+        self.assertTrue(is_license_valid(state_perpetual))

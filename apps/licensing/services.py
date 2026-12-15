@@ -52,19 +52,30 @@ def _parse_expiration_date(raw_value: Any) -> date | None:
     return None
 
 
+def _extract_license_data(payload: dict[str, Any]) -> dict[str, Any]:
+    license_data = payload.get("license")
+    return license_data if isinstance(license_data, dict) else {}
+
+
 def _normalize_status(payload: dict[str, Any]) -> str:
-    raw_status = str(payload.get("status", "")).strip().lower()
+    license_data = _extract_license_data(payload)
+    raw_status = str(license_data.get("status") or payload.get("status") or "").strip().lower()
     if raw_status in {"valid", LicenseState.Status.ACTIVE}:
         return LicenseState.Status.ACTIVE
-    valid_statuses = set(LicenseState.Status.values)
-    if raw_status in valid_statuses:
+    if raw_status in set(LicenseState.Status.values):
         return raw_status
     if raw_status in {"revoked", "suspended", "blocked", "cancelled", "canceled"}:
         return LicenseState.Status.INACTIVE
-    if "valid" in payload:
-        return LicenseState.Status.ACTIVE if payload["valid"] else LicenseState.Status.INVALID
-    if "is_active" in payload:
-        return LicenseState.Status.ACTIVE if payload["is_active"] else LicenseState.Status.INACTIVE
+
+    for key, false_status in (
+        ("valid", LicenseState.Status.INVALID),
+        ("is_active", LicenseState.Status.INACTIVE),
+    ):
+        if key in license_data:
+            return LicenseState.Status.ACTIVE if license_data[key] else false_status
+        if key in payload:
+            return LicenseState.Status.ACTIVE if payload[key] else false_status
+
     return LicenseState.Status.INVALID
 
 
@@ -151,13 +162,19 @@ def get_license_state(force_sync: bool = False) -> LicenseState:
         return state
 
     client_uid, client_name = _extract_client_fields(payload)
+    license_data = _extract_license_data(payload)
+    raw_expiration = (
+        license_data["expiration_date"]
+        if "expiration_date" in license_data
+        else payload.get("expiration_date")
+    )
     modules_enabled = payload.get("modules_enabled")
     modules_available = payload.get("modules_available")
 
     state.status = _normalize_status(payload)
     state.client_uid = client_uid
     state.client_name = client_name
-    state.expiration_date = _parse_expiration_date(payload.get("expiration_date"))
+    state.expiration_date = _parse_expiration_date(raw_expiration)
     state.modules_enabled = modules_enabled if isinstance(modules_enabled, list) else []
     state.modules_available = modules_available if isinstance(modules_available, list) else []
     state.last_synced_at = now
