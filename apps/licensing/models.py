@@ -1,5 +1,7 @@
 """Models de persistência local do estado de licença VETTRYX Hub."""
 
+from __future__ import annotations
+
 from django.db import models
 
 
