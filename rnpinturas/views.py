@@ -17,6 +17,7 @@ from django.utils import timezone
 from django.utils.formats import number_format
 from django.views.generic import TemplateView
 
+from licensing.services import is_module_enabled
 from orders.models import Order, OrderMaterial, OrderService
 
 
@@ -241,7 +242,17 @@ class AppsHubView(TemplateView):
         'room': 'Cômodos', 'roompart': 'Partes de Cômodos', 'order': 'Pedidos',
         'client': 'Clientes', 'material': 'Materiais', 'service': 'Serviços'
     }
-    IGNORE_NAMESPACES = ['admin', 'auth', 'contenttypes', 'sessions', 'messages', 'staticfiles', 'two_factor', 'cities']
+    IGNORE_NAMESPACES = [
+        'admin',
+        'auth',
+        'contenttypes',
+        'sessions',
+        'messages',
+        'staticfiles',
+        'two_factor',
+        'cities',
+        'licensing',
+    ]
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -266,6 +277,8 @@ class AppsHubView(TemplateView):
 
             app_namespace = url_pattern.app_name
             if not app_namespace or app_namespace in self.IGNORE_NAMESPACES:
+                continue
+            if not is_module_enabled(app_namespace):
                 continue
 
             try:

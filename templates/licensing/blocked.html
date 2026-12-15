@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% comment %}
+==============================================================================
+Módulo: Licenciamento VETTRYX Hub
+Caminho: templates/licensing/blocked.html
+==============================================================================
+
+Tela exibida com HTTP 403 quando a licença da instância está expirada,
+inativa, inválida ou fora do período de carência.
+==============================================================================
+{% endcomment %}
+
+{% block title %}Licença Indisponível | RN Pinturas{% endblock title %}
+{% block header_title %}Acesso Bloqueado{% endblock header_title %}
+
+{% block content %}
+<div class="licensing-blocked-wrapper">
+    <div class="licensing-blocked-card">
+        <div class="licensing-blocked-icon">
+            <span class="material-symbols-outlined">gpp_bad</span>
+        </div>
+
+        <h2 class="licensing-blocked-title">Licença Indisponível</h2>
+
+        <p class="licensing-blocked-text">
+            O acesso ao sistema está temporariamente bloqueado porque a licença desta instância
+            não pôde ser validada ou encontra-se inativa. Verifique a situação da sua assinatura
+            no Portal VETTRYX Hub.
+        </p>
+
+        <div class="licensing-blocked-meta">
+            <strong>Status atual:</strong> {{ license_state.get_status_display }}
+            {% if license_state.expiration_date %}
+                <br>
+                <strong>Validade registrada:</strong> {{ license_state.expiration_date|date:"d/m/Y" }}
+            {% endif %}
+        </div>
+
+        <div class="licensing-blocked-actions">
+            {% if request.user.is_authenticated %}
+            <a href="{% url 'licensing:status' %}" class="btn-save">Verificar Licença</a>
+            {% endif %}
+            {% if hub_url %}
+            <a href="{{ hub_url }}" class="btn-return" target="_blank" rel="noopener noreferrer">
+                Abrir Portal VETTRYX Hub
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock content %}

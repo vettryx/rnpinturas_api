@@ -59,4 +59,5 @@ urlpatterns = [
     path("", include("rooms.urls")),
     path("", include("services.urls")),
     path("common/", include("common.urls")),
+    path("licensing/", include("licensing.urls")),
 ]

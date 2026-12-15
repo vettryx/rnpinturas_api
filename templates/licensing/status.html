@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% comment %}
+==============================================================================
+Módulo: Licenciamento VETTRYX Hub
+Caminho: templates/licensing/status.html
+==============================================================================
+
+Painel interno de acompanhamento da licença, validade, sincronização,
+heartbeat e módulos ativos/disponíveis para contratação.
+==============================================================================
+{% endcomment %}
+
+{% block title %}Minha Licença &amp; Módulos | RN Pinturas{% endblock title %}
+{% block header_title %}Minha Licença &amp; Módulos{% endblock header_title %}
+
+{% block content %}
+<div class="licensing-wrapper">
+
+    {% if messages %}
+    <div class="messages-container">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="licensing-header">
+        <div class="licensing-header-info">
+            <h2 class="licensing-title">
+                <span class="material-symbols-outlined">verified_user</span>
+                Licença &amp; Módulos VETTRYX Hub
+            </h2>
+            <p class="licensing-subtitle">
+                Instância v{{ app_version }} &middot; Ambiente: {{ environment }}
+                {% if not is_enforced %}
+                    &middot; Modo local/desenvolvimento (bloqueio desativado)
+                {% endif %}
+            </p>
+        </div>
+
+        <div class="licensing-header-actions">
+            <form method="post" action="{% url 'licensing:sync' %}" class="licensing-sync-form">
+                {% csrf_token %}
+                <button type="submit" class="btn-save">Sincronizar Agora</button>
+            </form>
+            <a href="{% url 'home' %}" class="btn-return">Voltar</a>
+        </div>
+    </div>
+
+    {% if license_state.last_error %}
+    <div class="licensing-error-box">
+        <strong>Último aviso de comunicação com a Hub:</strong> {{ license_state.last_error }}
+    </div>
+    {% endif %}
+
+    <section class="licensing-summary-grid">
+        <div class="licensing-card">
+            <span class="licensing-card-label">Empresa / Cliente</span>
+            <span class="licensing-card-value">{{ license_state.client_name|default:"Não identificado" }}</span>
+            <span class="licensing-card-meta">UID: {{ license_state.client_uid|default:"-" }}</span>
+        </div>
+
+        <div class="licensing-card">
+            <span class="licensing-card-label">Status da Licença</span>
+            <div class="licensing-card-value">
+                <span class="{{ status_badge_class }}">{{ license_state.get_status_display }}</span>
+            </div>
+            <span class="licensing-card-meta">
+                {% if is_valid %}
+                    Acesso liberado
+                {% elif not is_configured %}
+                    Credenciais da Hub não configuradas
+                {% else %}
+                    Acesso restrito pela política de licença
+                {% endif %}
+            </span>
+        </div>
+
+        <div class="licensing-card">
+            <span class="licensing-card-label">Validade</span>
+            <span class="licensing-card-value">
+                {% if license_state.expiration_date %}
+                    {{ license_state.expiration_date|date:"d/m/Y" }}
+                {% else %}
+                    Sem vencimento definido
+                {% endif %}
+            </span>
+            <span class="licensing-card-meta">Carência offline: {{ grace_period_hours }}h</span>
+        </div>
+
+        <div class="licensing-card">
+            <span class="licensing-card-label">Sincronização &amp; Heartbeat</span>
+            <span class="licensing-card-value">
+                {% if license_state.last_synced_at %}
+                    {{ license_state.last_synced_at|date:"d/m/Y H:i" }}
+                {% else %}
+                    Nunca sincronizado
+                {% endif %}
+            </span>
+            <span class="licensing-card-meta">
+                Heartbeat:
+                {% if license_state.last_heartbeat_at %}
+                    {{ license_state.last_heartbeat_at|date:"d/m/Y H:i" }}
+                {% else %}
+                    -
+                {% endif %}
+            </span>
+        </div>
+    </section>
+
+    <section class="licensing-modules-grid">
+        <div class="licensing-panel">
+            <h3 class="licensing-panel-title">
+                <span class="material-symbols-outlined">check_circle</span>
+                Módulos Ativos
+            </h3>
+            {% if enabled_modules %}
+            <ul class="licensing-module-list">
+                {% for mod in enabled_modules %}
+                <li class="licensing-module-item">
+                    <div class="licensing-module-info">
+                        <span class="licensing-module-name">{{ mod.name }}</span>
+                        <span class="licensing-module-slug">{{ mod.slug }}</span>
+                    </div>
+                    <span class="badge-aprovado">Ativo</span>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="licensing-empty-text">Nenhum módulo ativo retornado pela VETTRYX Hub.</p>
+            {% endif %}
+        </div>
+
+        <div class="licensing-panel">
+            <h3 class="licensing-panel-title">
+                <span class="material-symbols-outlined">add_shopping_cart</span>
+                Módulos Disponíveis para Contratação
+            </h3>
+            {% if available_modules %}
+            <ul class="licensing-module-list">
+                {% for mod in available_modules %}
+                <li class="licensing-module-item">
+                    <div class="licensing-module-info">
+                        <span class="licensing-module-name">{{ mod.name }}</span>
+                        <span class="licensing-module-slug">
+                            {{ mod.description|default:mod.slug }}
+                        </span>
+                    </div>
+                    <span class="badge-aguardando-aprovacao">Disponível</span>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="licensing-empty-text">Nenhum módulo adicional listado no momento.</p>
+            {% endif %}
+        </div>
+    </section>
+
+</div>
+{% endblock content %}

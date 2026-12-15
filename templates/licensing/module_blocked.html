@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% comment %}
+==============================================================================
+Módulo: Licenciamento VETTRYX Hub
+Caminho: templates/licensing/module_blocked.html
+==============================================================================
+
+Tela exibida com HTTP 403 quando o usuário tenta acessar um módulo de negócio
+que não está habilitado na licença ativa da instância.
+==============================================================================
+{% endcomment %}
+
+{% block title %}Módulo Não Contratado | RN Pinturas{% endblock title %}
+{% block header_title %}Módulo Restrito{% endblock header_title %}
+
+{% block content %}
+<div class="licensing-blocked-wrapper">
+    <div class="licensing-blocked-card is-warning">
+        <div class="licensing-blocked-icon">
+            <span class="material-symbols-outlined">lock</span>
+        </div>
+
+        <h2 class="licensing-blocked-title">Módulo Não Habilitado</h2>
+
+        <p class="licensing-blocked-text">
+            O módulo <strong>{{ module_label }}</strong> não está incluído na licença atual desta
+            instância. Caso precise utilizá-lo, consulte os planos e módulos disponíveis no Portal
+            VETTRYX Hub.
+        </p>
+
+        <div class="licensing-blocked-meta">
+            <strong>Módulo solicitado:</strong> {{ module_label }} ({{ module_slug }})
+        </div>
+
+        <div class="licensing-blocked-actions">
+            <a href="{% url 'apps_hub' %}" class="btn-return">Voltar aos Módulos</a>
+            <a href="{% url 'licensing:status' %}" class="btn-save">Minha Licença</a>
+        </div>
+    </div>
+</div>
+{% endblock content %}

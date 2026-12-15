@@ -9,6 +9,11 @@
             <span class="footer-separator">|</span>
             
             <span class="footer-project">{{ config_site.nome_projeto|default:"A transformação das cores em sua reforma" }}</span>
+
+            {% if request.user.is_authenticated %}
+                <span class="footer-separator">|</span>
+                <a href="{% url 'licensing:status' %}">Licença</a>
+            {% endif %}
         </p>
     </div>
 </footer>

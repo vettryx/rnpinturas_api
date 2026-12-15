@@ -1,0 +1,277 @@
+/*
+==============================================================================
+Módulo: Licenciamento VETTRYX Hub
+Caminho: static/css/licensing.css
+==============================================================================
+
+Estilos das telas de status da licença, bloqueio por licença inválida e
+bloqueio de módulo não contratado. Utiliza tokens globais de global.css
+para compatibilidade nativa com Light Mode e Dark Mode.
+==============================================================================
+*/
+
+.licensing-wrapper {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.licensing-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border-bottom: 2px solid var(--borda-suave);
+    padding-bottom: 1rem;
+}
+
+.licensing-header-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.licensing-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.5rem;
+    color: var(--cor-brand-primary);
+    margin: 0;
+}
+
+.licensing-subtitle {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.licensing-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.licensing-sync-form {
+    margin: 0;
+}
+
+.licensing-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.licensing-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--borda-suave);
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: var(--sombra-card);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.licensing-card-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+}
+
+.licensing-card-value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.licensing-card-meta {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.licensing-error-box {
+    background-color: rgba(244, 67, 54, 0.1);
+    border: 1px solid rgba(244, 67, 54, 0.35);
+    border-left: 4px solid var(--cor-status-danger);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+}
+
+.licensing-modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+}
+
+.licensing-panel {
+    background-color: var(--bg-card);
+    border: 1px solid var(--borda-suave);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: var(--sombra-card);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.licensing-panel-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.05rem;
+    color: var(--text-primary);
+    margin: 0;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--borda-suave);
+}
+
+.licensing-panel-title .material-symbols-outlined {
+    color: var(--cor-brand-primary);
+}
+
+.licensing-module-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.licensing-module-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    background-color: var(--bg-body);
+    border: 1px solid var(--borda-suave);
+}
+
+.licensing-module-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.licensing-module-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+}
+
+.licensing-module-slug {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+.licensing-empty-text {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   TELAS DE BLOQUEIO (403)
+   ========================================================================== */
+.licensing-blocked-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 1rem;
+}
+
+.licensing-blocked-card {
+    width: 100%;
+    max-width: 560px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--borda-suave);
+    border-top: 5px solid var(--cor-status-danger);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: var(--sombra-card);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.licensing-blocked-card.is-warning {
+    border-top-color: var(--cor-status-warning);
+}
+
+.licensing-blocked-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(244, 67, 54, 0.12);
+    color: var(--cor-status-danger);
+}
+
+.licensing-blocked-card.is-warning .licensing-blocked-icon {
+    background-color: rgba(251, 192, 45, 0.18);
+    color: var(--cor-status-warning);
+}
+
+.licensing-blocked-icon .material-symbols-outlined {
+    font-size: 2rem;
+}
+
+.licensing-blocked-title {
+    margin: 0;
+    font-size: 1.4rem;
+    color: var(--text-primary);
+}
+
+.licensing-blocked-text {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+.licensing-blocked-meta {
+    width: 100%;
+    background-color: var(--bg-body);
+    border: 1px solid var(--borda-suave);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    font-size: 0.88rem;
+    color: var(--text-primary);
+}
+
+.licensing-blocked-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+@media (max-width: 640px) {
+    .licensing-wrapper {
+        padding: 1rem;
+    }
+
+    .licensing-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
