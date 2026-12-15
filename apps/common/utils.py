@@ -4,6 +4,7 @@ import logging
 from http import HTTPStatus
 
 import requests
+
 from cities.models import City
 
 logger = logging.getLogger(__name__)

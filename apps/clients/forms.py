@@ -8,9 +8,10 @@ Validação de dados de entrada e regras de negócio para criação e edição
 de clientes via interface web tradicional (quando não usar DRF).
 """
 
-from common.forms import AddressBaseForm, ContactBaseForm, NoteBaseForm
 from django import forms
 from django.forms import inlineformset_factory
+
+from common.forms import AddressBaseForm, ContactBaseForm, NoteBaseForm
 
 from .models import Client, ClientAddress, ClientContact
 

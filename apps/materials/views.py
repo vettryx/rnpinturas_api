@@ -8,6 +8,10 @@ Contém a lógica de apresentação e endpoints da API para o módulo de materia
 Herdará as views genéricas do app 'common' para padronização.
 """
 
+from django.db.models import Sum
+from django.urls import reverse_lazy
+from django.utils.html import format_html
+
 from common.views import (
     CommonAppHomeView,
     CommonCreateView,
@@ -16,9 +20,6 @@ from common.views import (
     CommonListView,
     CommonUpdateView,
 )
-from django.db.models import Sum
-from django.urls import reverse_lazy
-from django.utils.html import format_html
 from orders.models import OrderMaterial
 
 from .forms import MaterialForm

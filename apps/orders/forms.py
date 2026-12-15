@@ -9,11 +9,12 @@ de pedidos (orçamentos/OS) via interface web tradicional.
 """
 from datetime import timedelta
 
+from django import forms
+from django.forms import inlineformset_factory
+
 from clients.models import Client
 from common.forms import NoteBaseForm
 from common.models import AuxStatus, AuxUnitMeasure
-from django import forms
-from django.forms import inlineformset_factory
 from materials.models import Material
 from rooms.models import Room, RoomPart
 from services.models import Service

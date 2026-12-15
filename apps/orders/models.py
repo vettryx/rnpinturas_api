@@ -8,9 +8,10 @@ Define a entidade central de pedidos (Order) da RN Pinturas
 e suas relações com materiais e serviços.
 """
 
+from django.db import models
+
 from clients.models import Client
 from common.models import AuxStatus, AuxUnitMeasure, NoteBase
-from django.db import models
 from materials.models import Material
 from rooms.models import Room, RoomPart
 from services.models import Service

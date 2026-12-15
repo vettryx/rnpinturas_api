@@ -1,7 +1,8 @@
 # apps/cities/models.py
 
-from common.models import IdleBase
 from django.db import models
+
+from common.models import IdleBase
 
 
 class UF(IdleBase):

@@ -11,6 +11,17 @@ from datetime import timedelta
 from itertools import groupby
 from operator import attrgetter
 
+from django.db import transaction
+from django.db.models import Count
+from django.http import HttpResponse
+from django.shortcuts import redirect
+from django.template.loader import render_to_string
+from django.urls import reverse, reverse_lazy
+from django.utils import timezone
+from django.utils.formats import number_format
+from django.utils.html import format_html
+from weasyprint import HTML
+
 from clients.models import Client
 from common.models import AuxStatus
 from common.views import (
@@ -22,16 +33,6 @@ from common.views import (
     CommonListView,
     CommonUpdateView,
 )
-from django.db import transaction
-from django.db.models import Count
-from django.http import HttpResponse
-from django.shortcuts import redirect
-from django.template.loader import render_to_string
-from django.urls import reverse, reverse_lazy
-from django.utils import timezone
-from django.utils.formats import number_format
-from django.utils.html import format_html
-from weasyprint import HTML
 
 from .forms import OrderForm, OrderMaterialFormSet, OrderServiceFormSet
 from .models import Order

@@ -11,10 +11,11 @@ incluindo seus dados de faturamento, contatos e endereços.
 import re
 import unicodedata
 
-from common.models import AddressBase, ContactBase, IdleBase, NoteBase
 from django.contrib import admin
 from django.db import models
 from django.db.models import Max, Q
+
+from common.models import AddressBase, ContactBase, IdleBase, NoteBase
 
 
 class Client(IdleBase):

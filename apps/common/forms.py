@@ -10,8 +10,9 @@ garantindo padronização visual e de performance (DRY).
 
 import logging
 
-from cities.models import City
 from django import forms
+
+from cities.models import City
 
 from .models import AuxContactType
 

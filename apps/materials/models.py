@@ -7,8 +7,9 @@ Caminho: apps/materials/models.py
 Define a entidade central de materiais (Material) da RN Pinturas
 """
 
-from common.models import IdleBase, PriceBase
 from django.db import models
+
+from common.models import IdleBase, PriceBase
 
 
 class Material(IdleBase, PriceBase):

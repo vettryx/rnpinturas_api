@@ -7,8 +7,9 @@ Caminho: apps/rooms/models.py
 Define a entidade central de cômodos (Room) da RN Pinturas
 """
 
-from common.models import IdleBase
 from django.db import models
+
+from common.models import IdleBase
 
 
 class Room(IdleBase):

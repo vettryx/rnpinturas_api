@@ -7,6 +7,12 @@ Caminho: apps/clients/views.py
 Contém a lógica de apresentação e endpoints da API para o módulo de clientes.
 Herdará as views genéricas do app 'common' para padronização.
 """
+from django.db import transaction
+from django.db.models import Count
+from django.shortcuts import redirect
+from django.urls import reverse_lazy
+from django.utils.html import format_html
+
 from common.views import (
     CommonAppHomeView,
     CommonCreateView,
@@ -15,11 +21,6 @@ from common.views import (
     CommonListView,
     CommonUpdateView,
 )
-from django.db import transaction
-from django.db.models import Count
-from django.shortcuts import redirect
-from django.urls import reverse_lazy
-from django.utils.html import format_html
 from orders.models import Order
 
 from .forms import ClientAddressFormSet, ClientContactFormSet, ClientForm

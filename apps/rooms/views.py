@@ -8,6 +8,9 @@ Contém a lógica de apresentação e endpoints da API para o módulo de cômodo
 Herdará as views genéricas do app 'common' para padronização.
 """
 
+from django.urls import reverse_lazy
+from django.utils.html import format_html
+
 from common.views import (
     CommonAppHomeView,
     CommonCreateView,
@@ -16,8 +19,6 @@ from common.views import (
     CommonListView,
     CommonUpdateView,
 )
-from django.urls import reverse_lazy
-from django.utils.html import format_html
 
 from .forms import RoomForm, RoomPartForm
 from .models import Room, RoomPart
