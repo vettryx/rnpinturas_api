@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     "cities",
     "clients",
     "common",
+    "licensing",
     "materials",
     "orders",
     "rooms",
@@ -59,6 +60,7 @@ MIDDLEWARE = [
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django_otp.middleware.OTPMiddleware",
+    "licensing.middleware.VettryxLicenseMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "axes.middleware.AxesMiddleware",
@@ -218,3 +220,28 @@ AXES_RESET_ON_SUCCESS = True
 # Mensagem de erro que aparece para o usuário (Opcional, mas boa prática)
 AXES_LOCKOUT_TEMPLATE = None  # Usa o padrão do Django ou define um template seu depois
 AXES_LOCKOUT_PARAMETERS = ["username", "ip_address"]
+
+# --- INTEGRAÇÃO VETTRYX HUB (CONTROL PLANE / LICENCIAMENTO) ---
+VETTRYX_HUB_URL = os.getenv("VETTRYX_HUB_URL", "").strip().rstrip("/")
+VETTRYX_LICENSE_KEY = os.getenv("VETTRYX_LICENSE_KEY", "").strip()
+VETTRYX_APP_VERSION = os.getenv("VETTRYX_APP_VERSION", "1.0.0").strip()
+VETTRYX_ENVIRONMENT = os.getenv(
+    "VETTRYX_ENVIRONMENT",
+    "development" if DEBUG else "production",
+).strip()
+
+_vettryx_enforced_env = os.getenv("VETTRYX_LICENSING_ENFORCED")
+if _vettryx_enforced_env is None or _vettryx_enforced_env.strip() == "":
+    VETTRYX_LICENSING_ENFORCED = (
+        not DEBUG and bool(VETTRYX_HUB_URL and VETTRYX_LICENSE_KEY)
+    )
+else:
+    VETTRYX_LICENSING_ENFORCED = _vettryx_enforced_env.strip().lower() in (
+        "true",
+        "1",
+        "yes",
+    )
+
+VETTRYX_SYNC_INTERVAL_HOURS = int(os.getenv("VETTRYX_SYNC_INTERVAL_HOURS", "6") or 6)
+VETTRYX_GRACE_PERIOD_HOURS = int(os.getenv("VETTRYX_GRACE_PERIOD_HOURS", "72") or 72)
+
